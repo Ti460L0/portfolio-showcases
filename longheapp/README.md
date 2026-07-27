@@ -36,13 +36,13 @@ Ser ao mesmo tempo o **usuário-administrador** e o **engenheiro** mudou a forma
 |---|---|---|
 | Backend | **Supabase (BaaS)** | Projeto solo: eu precisava do máximo de alavancagem. Supabase me dá Postgres gerenciado, Auth, Storage e funções serverless sem manter infraestrutura própria. |
 | Banco | **PostgreSQL** (via Supabase) com **RLS** | Domínio relacional (alunos, mensalidades, exames). Row Level Security empurra a autorização para o banco — a regra de acesso mora junto do dado. |
-| Lógica server | **Edge Functions (Deno + TypeScript)** | Para o que não pode ficar no cliente: integração com Mercado Pago e reconciliação de pagamentos. |
+| Lógica server | **Edge Functions (Deno + TypeScript)** | Para o que não pode ficar no cliente: integração com Asaas e reconciliação de pagamentos. |
 | Auth | **Supabase Auth** (e-mail/senha + Google OAuth) | Pronto, seguro e integrado ao RLS via `auth.uid()`. |
 | Frontends | **Vite + React 18 + TypeScript** | Build rápido, SPA enxuta. Dois apps independentes. |
 | Estado | **Zustand** | Store global mínima, sem o boilerplate do Redux. |
 | Estilo | **Tailwind CSS** | Velocidade de UI consistente em projeto solo. |
 | PWA | **vite-plugin-pwa** | Alunos usam no celular — instalável, com cara de app. |
-| Pagamentos | **Mercado Pago** | Pix, cartão e assinatura recorrente; padrão no Brasil. |
+| Pagamentos | **Asaas** | Checkout hospedado; Pix, cartão e assinatura recorrente. |
 | Deploy | **Cloudflare Pages** (um projeto por app) | Deploy simples por `wrangler`, CDN global, custo baixo. |
 
 A escolha de **Supabase-first** foi deliberada: como projeto solo, manter um backend próprio (servidor, banco, deploy) seria custo de operação que rouba tempo de produto. Deixei a plataforma cuidar da infraestrutura e concentrei meu esforço no que é específico do domínio do dojo.
@@ -67,7 +67,7 @@ graph TB
         Fns["Edge Functions<br/>(Deno + TS)"]
     end
 
-    MP["💳 Mercado Pago"]
+    Pay["💳 Asaas"]
 
     AdminApp --> Auth
     AlunoApp --> Auth
@@ -77,8 +77,8 @@ graph TB
     AlunoApp --> Fns
     AdminApp --> Fns
     Fns --> DB
-    Fns <--> MP
-    MP -.webhook.-> Fns
+    Fns <--> Pay
+    Pay -.webhook.-> Fns
 ```
 
 > 📐 Os dois pontos arquiteturais mais interessantes — o **modelo de acesso aluno/guardião** e a **reconciliação financeira defensiva** — estão detalhados em **[ARCHITECTURE.md](./ARCHITECTURE.md)**.
@@ -90,7 +90,7 @@ graph TB
 ## Módulos e features principais
 
 - **Gestão de alunos** — cadastro, perfil, contato, status (incluindo "ausente"), taxa de mensalidade customizada por aluno.
-- **Mensalidades e pagamentos** — cobrança mensal, pagamento avulso e assinatura recorrente, ambos via Mercado Pago, com reconciliação por webhook.
+- **Mensalidades e pagamentos** — cobrança mensal, pagamento avulso e assinatura recorrente, ambos via Asaas, com reconciliação por webhook.
 - **Check-in / presença** — o aluno registra presença numa **janela de tempo atrelada ao horário da aula** (com tratamento de timezone BRT).
 - **Exames de graduação** — modelo de pontuação, blocos de graduação, rank máximo, participação com taxa, exames com múltiplas datas e visibilidade de indicação.
 - **Currículo técnico** — progressão do aluno pelo conteúdo, com auto-edição controlada.
@@ -124,7 +124,7 @@ Um aluno com assinatura recorrente ativa não pode também pagar a mensalidade a
 
 ### 4. Inconsistência de timing entre webhook e estado da mensalidade
 
-Há uma janela perigosa: o status da mensalidade (`paid`/`open`) e o registro real do pagamento podem ficar momentaneamente dessincronizados — por exemplo, entre um estorno no Mercado Pago e a atualização da fee. Confiar cegamente no campo `status` exibiria informação financeira errada ao aluno.
+Há uma janela perigosa: o status da mensalidade (`paid`/`open`) e o registro real do pagamento podem ficar momentaneamente dessincronizados — por exemplo, entre um estorno no Asaas e a atualização da fee. Confiar cegamente no campo `status` exibiria informação financeira errada ao aluno.
 
 **Solução:** implementei um **cross-check defensivo** em todas as telas que mostram situação financeira: se a mensalidade diz `paid` mas **não existe** pagamento aprovado correspondente, o sistema trata como `open`. O dado nunca é confiado isoladamente — é sempre cruzado com a tabela de pagamentos. E o webhook reverte corretamente o estado quando um pagamento aprovado vira estorno/chargeback.
 
@@ -148,7 +148,7 @@ Venho de técnico em Informática, **Arquitetura e Urbanismo** (CAU ativo) com p
 
 ## Status atual
 
-🟢 **Em produção, com usuários reais.** O LongheApp opera a gestão da escola Lóng Hé Dào — alunos reais fazem check-in, pagam mensalidades pelo Mercado Pago e acompanham sua progressão. Os dois frontends estão publicados na Cloudflare Pages, e o backend roda no Supabase com mais de 50 migrations versionadas.
+🟢 **Em produção, com usuários reais.** O LongheApp opera a gestão da escola Lóng Hé Dào — alunos reais fazem check-in, pagam mensalidades pelo Asaas e acompanham sua progressão. Os dois frontends estão publicados na Cloudflare Pages, e o backend roda no Supabase com mais de 50 migrations versionadas.
 
 ---
 

@@ -78,7 +78,7 @@ flowchart TB
     end
 
     subgraph Trilho2["🔁 Trilho 2 — Assinatura PRO (recorrente, fixo)"]
-        Sub["Adesão ao PRO"] --> Pre["MP Preapproval<br/>(cartão recorrente)"]
+        Sub["Adesão ao PRO"] --> Pre["Assinatura recorrente<br/>(Asaas)"]
         Pre --> Auth["status: authorized"]
         Auth -->|webhook| Active["status: active<br/>+ current_period_end"]
     end
@@ -145,7 +145,7 @@ sequenceDiagram
 
 ## 4. Idempotência financeira
 
-O ponto onde "quase certo" não basta. Webhooks do Mercado Pago e jobs agendados de billing **podem disparar mais de uma vez** — por retry de rede, reentrega de webhook ou race condition. Sem proteção, o mesmo booking entraria duas vezes na fatura.
+O ponto onde "quase certo" não basta. Webhooks do Asaas — recebidos via um adapter REST e validados pelo header `asaas-access-token` — e jobs agendados de billing **podem disparar mais de uma vez** — por retry de rede, reentrega de webhook ou race condition. Sem proteção, o mesmo booking entraria duas vezes na fatura.
 
 ```mermaid
 flowchart TB

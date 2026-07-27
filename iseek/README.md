@@ -40,7 +40,7 @@ Na prática, isso significa que decisões que normalmente seriam distribuídas e
 | Frontends | **Next.js 16 (App Router) + React 19** | SSR/streaming, roteamento por arquivo e bom encaixe com o deploy serverless na Cloudflare. |
 | Auth | **JWT + Passport, cookies HttpOnly** | Sem token no `localStorage` nem `Authorization: Bearer` — superfície de ataque menor contra XSS. |
 | Storage | **Cloudflare R2** (S3-compatible via AWS SDK) | Custo de egress zero e integração natural com o restante da stack Cloudflare. |
-| Pagamentos | **Mercado Pago** | Padrão de mercado no Brasil; suporta Pix, boleto e cartão recorrente (Preapproval). |
+| Pagamentos | **Asaas** | Gateway de pagamentos via adapter REST; cobrança Pix e assinatura recorrente, com payout de colaborador via transferência Pix; webhooks validados pelo header `asaas-access-token`. |
 | Moderação | **Google Gemini** | Moderação automática de imagens públicas, com cache por checksum para não reprocessar a mesma imagem. |
 | Infra backend | **Docker + nginx + Cloudflare Tunnel** num VPS Linux | Controle total do ambiente, isolamento por container e exposição sem abrir IP público. |
 | Infra frontend | **Cloudflare Workers/OpenNext** | Os 4 frontends rodam na borda, perto do usuário, com deploy independente. |
@@ -56,7 +56,7 @@ O iSeek é organizado como um **monorepo de coordenação** onde cada aplicaçã
 - **4 frontends Next.js** (cliente, prestador, admin, landing) → Cloudflare Workers
 - **1 backend NestJS** → container Docker no VPS, exposto via Cloudflare Tunnel
 - **1 PostgreSQL** → container no VPS, nunca exposto publicamente
-- **Serviços externos** → Mercado Pago, R2, Gemini, SMTP
+- **Serviços externos** → Asaas, R2, Gemini, SMTP
 
 O backend é a **única fonte de verdade**: regras de domínio, contratos de API, preços de planos e estados financeiros vivem nele. Os frontends nunca hardcodam regra de negócio — eles consultam o backend até para saber o preço atual de um plano.
 
@@ -78,7 +78,7 @@ graph TB
     end
 
     subgraph Ext["🔌 Serviços externos"]
-        MP["Mercado Pago"]
+        Pay["Asaas"]
         R2["Cloudflare R2"]
         Gemini["Google Gemini"]
         SMTP["SMTP"]
@@ -88,11 +88,11 @@ graph TB
     WAF -->|api.iseekapp.com.br| Tunnel
     Tunnel --> Nginx --> API
     API --> DB
-    API --> MP
+    API --> Pay
     API --> R2
     API --> Gemini
     API --> SMTP
-    MP -.webhook.-> Tunnel
+    Pay -.webhook.-> Tunnel
 ```
 
 > 📐 Diagramas detalhados (topologia de deploy, billing dual-track, modelo de auth multi-escopo, idempotência de comissões) estão em **[ARCHITECTURE.md](./ARCHITECTURE.md)**.
@@ -125,7 +125,7 @@ O backend está dividido em ~25 módulos de domínio. Os mais relevantes:
 
 O prestador é cobrado de **duas formas diferentes ao mesmo tempo**: uma **comissão por serviço concluído** (taxa acumulada por booking) e uma **mensalidade de assinatura PRO** (recorrente, via cartão). São naturezas financeiras distintas — uma é variável e pós-paga, a outra é fixa e recorrente — e tratá-las juntas levaria a erros de cobrança.
 
-**Solução:** modelei dois pipelines separados desde o banco. A comissão é registrada em eventos de acumulação (`fee_accumulation_events`) que somam para uma fatura mensal; a assinatura vive em seu próprio ciclo via Mercado Pago Preapproval. Regras de atraso (multa no primeiro dia, juros diários, bloqueio só após um período de inadimplência) e prorrogação de vencimento em fins de semana foram codificadas explicitamente. Detalhe completo no ARCHITECTURE.
+**Solução:** modelei dois pipelines separados desde o banco. A comissão é registrada em eventos de acumulação (`fee_accumulation_events`) que somam para uma fatura mensal; a assinatura vive em seu próprio ciclo via assinatura recorrente do Asaas. Regras de atraso (multa no primeiro dia, juros diários, bloqueio só após um período de inadimplência) e prorrogação de vencimento em fins de semana foram codificadas explicitamente. Detalhe completo no ARCHITECTURE.
 
 ### 2. Comissão cobrada duas vezes — o problema da idempotência
 
@@ -166,7 +166,7 @@ Minha trajetória é incomum: técnico em Informática na base, depois **Arquite
 
 ## Status atual
 
-🟢 **Em produção, com usuários reais.** O backend roda em VPS com ambientes de produção e staging separados; os quatro frontends estão publicados na Cloudflare. O sistema processa pagamentos reais via Mercado Pago, armazena documentos sensíveis com criptografia e opera sob regras de LGPD.
+🟢 **Em produção, com usuários reais.** O backend roda em VPS com ambientes de produção e staging separados; os quatro frontends estão publicados na Cloudflare. O sistema processa pagamentos reais via Asaas, armazena documentos sensíveis com criptografia e opera sob regras de LGPD.
 
 ---
 

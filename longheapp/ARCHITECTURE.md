@@ -57,7 +57,7 @@ A experiência (admin vs aluno) é decidida pelo **domínio acessado** — o sub
 
 ## 2. Reconciliação financeira defensiva
 
-O sistema tem **dois meios de pagamento** que não podem coexistir para a mesma competência: **avulso** (pagamento único da mensalidade) e **assinatura recorrente** (Preapproval do Mercado Pago). O risco número um é **cobrar o aluno duas vezes**.
+O sistema tem **dois meios de pagamento** que não podem coexistir para a mesma competência: **avulso** (pagamento único da mensalidade) e **assinatura recorrente** (assinatura mensal via Checkout hospedado do Asaas). O risco número um é **cobrar o aluno duas vezes**.
 
 ### Bloqueio mútuo
 
@@ -65,30 +65,28 @@ O sistema tem **dois meios de pagamento** que não podem coexistir para a mesma 
 flowchart TB
     Pay["Aluno tenta pagar avulso"] --> Check{"Tem assinatura ativa?<br/>(status active ou authorized)"}
     Check -->|sim| Block["❌ 409 SUBSCRIPTION_ACTIVE<br/>UI esconde avulso + mostra aviso"]
-    Check -->|não| Allow["✅ Permite pagamento avulso inline<br/>(PaymentBrick)"]
+    Check -->|não| Allow["✅ Permite pagamento avulso<br/>(Checkout hospedado Asaas)"]
 ```
 
 ### Lifecycle da assinatura (via webhook)
 
-O estado da assinatura é dirigido pelos webhooks do Mercado Pago, com um cuidado específico: **não rebaixar** um estado já conquistado.
+O estado da assinatura é dirigido pelos webhooks do Asaas.
 
 ```mermaid
 sequenceDiagram
     participant App as aluno-app
     participant Fn as Edge Function
-    participant MP as Mercado Pago
-    App->>Fn: create-subscription (card token)
-    Fn->>MP: cria Preapproval
+    participant Asaas as Asaas
+    App->>Fn: create-subscription
+    Fn->>Asaas: abre Checkout hospedado (assinatura mensal)
     Fn-->>App: status = authorized
-    MP-->>Fn: webhook subscription_preapproval
-    Note over Fn: preserva "authorized"<br/>(não rebaixa p/ pending)
-    MP-->>Fn: webhook subscription_authorized_payment
+    Asaas-->>Fn: webhook de pagamento confirmado
     Fn->>Fn: promove p/ active + define current_period_end
 ```
 
 ### Cross-check: nunca confiar num único campo
 
-A parte de que mais me orgulho. Existe uma janela onde o status da mensalidade (`monthly_fees.status`) e o pagamento real (`payments`) podem divergir — por exemplo, entre um estorno no MP e a atualização da fee. Em vez de confiar no campo `status`, **toda tela financeira cruza os dois dados**:
+A parte de que mais me orgulho. Existe uma janela onde o status da mensalidade (`monthly_fees.status`) e o pagamento real (`payments`) podem divergir — por exemplo, entre um estorno no Asaas e a atualização da fee. Em vez de confiar no campo `status`, **toda tela financeira cruza os dois dados**:
 
 ```mermaid
 flowchart TB
@@ -111,12 +109,12 @@ Tudo que não pode ficar no cliente (chaves de pagamento, reconciliação, cobra
 
 | Função | Papel |
 |---|---|
-| `create-checkout-session` / `process-payment` | Pagamento avulso inline |
-| `get-pending-payment-details` / `cancel-pending-payment` | Gestão de pagamento pendente |
+| `create-checkout-session` | Pagamento avulso — abre Checkout hospedado Asaas |
+| `cancel-payment-intent` | Cancelamento de pagamento avulso pendente |
+| `sync-payment-intent` | Reconciliação sob demanda de um pagamento, quando o webhook atrasa ou falha |
 | `create-subscription` / `cancel-subscription` / `admin-cancel-subscription` | Ciclo da assinatura recorrente |
-| `mercadopago-webhook` | Reconciliação de status (o ponto crítico) |
+| `asaas-webhook` | Reconciliação de status (o ponto crítico) |
 | `billing-cycle` | Geração mensal de cobranças |
-| `sync-subscription-payments` | Sincronização de pagamentos de assinatura |
 
 ---
 
