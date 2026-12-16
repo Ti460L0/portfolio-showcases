@@ -1,6 +1,6 @@
 # iSeek — Marketplace de Serviços
 
-> **Status:** 🟢 Em produção, com usuários reais — `iseekapp.com.br`
+> **Status:** ⚪ Encerrado em 2026 por falta de investimento. O texto abaixo documenta o sistema como ele operava.
 > **Meu papel:** Full ownership técnico (arquitetura, desenvolvimento, infraestrutura e deploy)
 
 ---
@@ -166,7 +166,7 @@ Minha trajetória é incomum: técnico em Informática na base, depois **Arquite
 
 ## Status atual
 
-🟢 **Em produção, com usuários reais.** O backend roda em VPS com ambientes de produção e staging separados; os quatro frontends estão publicados na Cloudflare. O sistema processa pagamentos reais via Asaas, armazena documentos sensíveis com criptografia e opera sob regras de LGPD.
+⚪ **Encerrado em 2026 por falta de investimento.** Enquanto operou, o backend rodava em VPS com ambientes de produção e staging separados e os quatro frontends eram publicados na Cloudflare. O sistema foi preparado para pagamentos via Asaas, armazenamento criptografado de documentos sensíveis e regras de LGPD.
 
 ---
 

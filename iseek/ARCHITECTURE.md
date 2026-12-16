@@ -1,5 +1,7 @@
 # iSeek — Arquitetura Detalhada
 
+> **Projeto encerrado em 2026 por falta de investimento.** O texto abaixo documenta o sistema como ele operava.
+
 > Documento técnico de apoio ao [README.md](./README.md). Foco em quatro pontos que considero os mais interessantes do sistema: **topologia de deploy híbrida**, **billing de dois trilhos**, **autenticação multi-escopo** e **idempotência financeira**.
 
 ---

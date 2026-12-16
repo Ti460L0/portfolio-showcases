@@ -1,6 +1,6 @@
 # LongheApp — Sistema de Gestão de Dojo
 
-> **Status:** 🟢 Em produção, com usuários reais — `longhedao.com`
+> **Status:** 🟢 Em uso na escola, com manutenção pontual — `longhedao.com`
 > **Meu papel:** Projeto solo, 100% meu — produto, arquitetura, banco, backend e os dois frontends
 > **Contexto pessoal:** Desenvolvido para a minha própria escola de artes marciais, **Lóng Hé Dào**
 
@@ -148,7 +148,7 @@ Venho de técnico em Informática, **Arquitetura e Urbanismo** (CAU ativo) com p
 
 ## Status atual
 
-🟢 **Em produção, com usuários reais.** O LongheApp opera a gestão da escola Lóng Hé Dào — alunos reais fazem check-in, pagam mensalidades pelo Asaas e acompanham sua progressão. Os dois frontends estão publicados na Cloudflare Pages, e o backend roda no Supabase com mais de 50 migrations versionadas.
+🟢 **Em uso, com manutenção pontual.** O LongheApp opera a gestão da escola Lóng Hé Dào — alunos reais fazem check-in, pagam mensalidades pelo Asaas e acompanham sua progressão. Os dois frontends estão publicados na Cloudflare Pages, e o backend roda no Supabase com mais de 50 migrations versionadas.
 
 ---
 
