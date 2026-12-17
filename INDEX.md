@@ -1,12 +1,12 @@
 # Portfolio — Case Studies
 
-Dois sistemas que coloquei em produção com responsabilidade técnica integral. O iSeek foi encerrado em 2026 por falta de investimento; o LongHeApp segue em uso na minha escola, com manutenção pontual.
+Dois sistemas que desenvolvi e coloquei em produção. O iSeek foi encerrado em 2026 por falta de investimento; o LongHeApp segue em uso na minha escola, com manutenção pontual.
 
 ---
 
 ## 🔍 [iSeek](./iseek/README.md) — Marketplace de Serviços
 
-Plataforma que conecta clientes a prestadores de serviço (agendamentos, orçamentos, pagamentos, plano PRO), com 4 frontends Next.js na borda da Cloudflare e backend NestJS + PostgreSQL em VPS Docker. **Full ownership técnico** (sócio atua só no comercial); destaques: billing financeiro de dois trilhos com idempotência, auth multi-escopo e ferramenta própria de deploy.
+Plataforma que conecta clientes a prestadores de serviço (agendamentos, orçamentos, pagamentos, plano PRO), com 4 frontends Next.js na borda da Cloudflare e backend NestJS + PostgreSQL em VPS Docker. Desenvolvimento feito por mim; o sócio atuava na parte comercial; destaques: billing financeiro de dois trilhos com idempotência, auth multi-escopo e ferramenta própria de deploy.
 
 `NestJS` `Next.js 16` `PostgreSQL` `TypeORM` `Docker` `Cloudflare` `Asaas` · ⚪ encerrado em 2026
 📐 [Arquitetura detalhada](./iseek/ARCHITECTURE.md)

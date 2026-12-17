@@ -1,7 +1,7 @@
 # iSeek — Marketplace de Serviços
 
 > **Status:** ⚪ Encerrado em 2026 por falta de investimento. O texto abaixo documenta o sistema como ele operava.
-> **Meu papel:** Full ownership técnico (arquitetura, desenvolvimento, infraestrutura e deploy)
+> **Meu papel:** cofundador e desenvolvedor (arquitetura, desenvolvimento, infraestrutura e deploy)
 
 ---
 
@@ -24,7 +24,7 @@ Por ser um marketplace transacional real, o sistema precisa lidar com dinheiro d
 
 ## Meu papel no projeto
 
-O iSeek tem um sócio, mas a divisão é clara: **ele atua exclusivamente na parte comercial e de negócios**. **Toda a engenharia é responsabilidade minha, integral e individual** — concepção da arquitetura, modelagem de dados, backend, os quatro frontends, a camada de infraestrutura no VPS, o pipeline de deploy e a configuração de borda na Cloudflare.
+O iSeek teve um sócio, que atuava na parte comercial e de negócios. O desenvolvimento ficou comigo: arquitetura, modelagem, código, infraestrutura e deploy.
 
 Na prática, isso significa que decisões que normalmente seriam distribuídas entre times (DBA, backend, frontend, DevOps, segurança) passaram todas por mim. Foi o projeto onde mais exercitei a disciplina de **pensar a estrutura antes de escrever código** — algo que carrego da formação em Arquitetura e Urbanismo e que aprofundo agora na Engenharia de Software.
 
