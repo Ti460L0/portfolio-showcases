@@ -1,4 +1,4 @@
-# LongheApp — Arquitetura Detalhada
+# LongHeApp — Arquitetura Detalhada
 
 > Documento técnico de apoio ao [README.md](./README.md). Foco nos dois pontos que considero os mais interessantes do sistema: o **modelo de acesso aluno/guardião** e a **reconciliação financeira defensiva**.
 
@@ -6,7 +6,7 @@
 
 ## 1. Identidade ≠ papel ≠ login
 
-O erro mais comum num sistema de escola seria assumir que "usuário = aluno" e "aluno = quem loga". O LongheApp quebra essas três coisas em conceitos independentes:
+O erro mais comum num sistema de escola seria assumir que "usuário = aluno" e "aluno = quem loga". O LongHeApp quebra essas três coisas em conceitos independentes:
 
 - **Login (autenticação)** — quem tem conta no Supabase Auth (`auth.users`). Pode ser um adulto, ou um responsável.
 - **Capacidade administrativa** — `profiles.role` (`admin` / `instructor`). Define o que a pessoa pode operar.
@@ -86,7 +86,7 @@ sequenceDiagram
 
 ### Cross-check: nunca confiar num único campo
 
-A parte de que mais me orgulho. Existe uma janela onde o status da mensalidade (`monthly_fees.status`) e o pagamento real (`payments`) podem divergir — por exemplo, entre um estorno no Asaas e a atualização da fee. Em vez de confiar no campo `status`, **toda tela financeira cruza os dois dados**:
+Existe uma janela onde o status da mensalidade (`monthly_fees.status`) e o pagamento real (`payments`) podem divergir — por exemplo, entre um estorno no Asaas e a atualização da fee. Em vez de confiar no campo `status`, **toda tela financeira cruza os dois dados**:
 
 ```mermaid
 flowchart TB

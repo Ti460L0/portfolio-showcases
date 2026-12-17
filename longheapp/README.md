@@ -1,14 +1,14 @@
-# LongheApp — Sistema de Gestão de Dojo
+# LongHeApp — Sistema de Gestão de Dojo
 
 > **Status:** 🟢 Em uso na escola, com manutenção pontual — `longhedao.com`
-> **Meu papel:** Projeto solo, 100% meu — produto, arquitetura, banco, backend e os dois frontends
+> **Meu papel:** Projeto próprio: produto, arquitetura, banco, backend e os dois frontends
 > **Contexto pessoal:** Desenvolvido para a minha própria escola de artes marciais, **Lóng Hé Dào**
 
 ---
 
 ## Visão geral do produto
 
-O LongheApp é um **sistema de gestão para dojo** (escola de artes marciais) — a operação completa de uma escola num só lugar: alunos, mensalidades, presença, exames de graduação, currículo técnico e notificações.
+O LongHeApp é um **sistema de gestão para dojo** (escola de artes marciais) — a operação completa de uma escola num só lugar: alunos, mensalidades, presença, exames de graduação, currículo técnico e notificações.
 
 Nasceu de uma necessidade real: eu administro a escola **Lóng Hé Dào** e precisava de um sistema que entendesse as particularidades desse domínio — coisas que um ERP genérico não modela bem, como **graduação por faixas/exames**, **janela de check-in atrelada ao horário da aula** e **alunos menores de idade com responsável**.
 
@@ -16,9 +16,6 @@ O sistema atende dois públicos a partir de domínios separados:
 
 - **Administração** (painel restrito, em subdomínio próprio) — mestre, instrutores e equipe gerenciam alunos, financeiro, exames e currículo.
 - **Aluno/Responsável** (`app.longhedao.com`) — o aluno (ou o responsável, no caso de menores) acessa mensalidades, faz check-in, acompanha progressão e recebe notificações.
-
-[SCREENSHOT: dashboard administrativo com visão geral de alunos e financeiro]
-[SCREENSHOT: área do aluno mostrando mensalidade e progressão de currículo]
 
 ---
 
@@ -83,8 +80,6 @@ graph TB
 
 > 📐 Os dois pontos arquiteturais mais interessantes — o **modelo de acesso aluno/guardião** e a **reconciliação financeira defensiva** — estão detalhados em **[ARCHITECTURE.md](./ARCHITECTURE.md)**.
 
-[SCREENSHOT: tela de check-in do aluno dentro da janela da aula]
-
 ---
 
 ## Módulos e features principais
@@ -97,8 +92,6 @@ graph TB
 - **Certificados** — emissão e armazenamento (bucket dedicado no Supabase Storage), gerados em PDF.
 - **Notificações** — comunicação com os alunos.
 - **Acesso multi-perfil** — um mesmo usuário pode ser admin/instrutor **e** aluno; a experiência é resolvida pelo domínio de acesso.
-
-[SCREENSHOT: tela de exame de graduação com pontuação por critério]
 
 ---
 
@@ -138,7 +131,7 @@ Check-in não pode ser "a qualquer hora" — senão perde o sentido de presença
 
 ## Como minha formação influenciou decisões
 
-Venho de técnico em Informática, **Arquitetura e Urbanismo** (CAU ativo) com pós em **Gestão de Projetos**, e curso **Engenharia de Software** (6º período). No LongheApp isso aparece em:
+Venho de técnico em Informática, **Arquitetura e Urbanismo** (CAU ativo) com **MBA em Gestão de Negócios e Projetos**, e curso **Engenharia de Software** (conclusão prevista para dezembro de 2027). No LongHeApp isso aparece em:
 
 - **Modelar o domínio antes de codar.** O ponto mais arquitetural do projeto — separar identidade (login) de papel (aluno/admin) e resolver acesso via guardião — foi uma decisão de **modelagem**, não de código. Desenhei as entidades e os relacionamentos antes de escrever as telas, como quem faz a planta antes da obra.
 - **Pragmatismo de escopo (gestão de projetos).** Escolher Supabase-first foi uma decisão de gestão: como recurso único, eu precisava maximizar entrega e minimizar operação. Identifiquei onde meu esforço gera valor (regras do domínio do dojo) e terceirizei o resto (infra) para a plataforma.
@@ -148,7 +141,7 @@ Venho de técnico em Informática, **Arquitetura e Urbanismo** (CAU ativo) com p
 
 ## Status atual
 
-🟢 **Em uso, com manutenção pontual.** O LongheApp opera a gestão da escola Lóng Hé Dào — alunos reais fazem check-in, pagam mensalidades pelo Asaas e acompanham sua progressão. Os dois frontends estão publicados na Cloudflare Pages, e o backend roda no Supabase com mais de 50 migrations versionadas.
+🟢 **Em uso, com manutenção pontual.** O LongHeApp opera a gestão da escola Lóng Hé Dào — alunos reais fazem check-in, pagam mensalidades pelo Asaas e acompanham sua progressão. Os dois frontends estão publicados na Cloudflare Pages, e o backend roda no Supabase com mais de 50 migrations versionadas.
 
 ---
 

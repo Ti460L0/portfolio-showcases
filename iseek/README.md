@@ -17,9 +17,6 @@ O produto resolve três dores distintas para três públicos:
 
 Por ser um marketplace transacional real, o sistema precisa lidar com dinheiro de verdade, dados pessoais sensíveis (CPF/CNPJ/RG) e a confiança de quem paga e de quem presta — o que elevou bastante a régua de arquitetura, segurança e consistência.
 
-[SCREENSHOT: home do app cliente com busca de prestadores]
-[SCREENSHOT: dashboard do prestador mostrando agenda e financeiro]
-
 ---
 
 ## Meu papel no projeto
@@ -97,8 +94,6 @@ graph TB
 
 > 📐 Diagramas detalhados (topologia de deploy, billing dual-track, modelo de auth multi-escopo, idempotência de comissões) estão em **[ARCHITECTURE.md](./ARCHITECTURE.md)**.
 
-[SCREENSHOT: painel admin de prestadores com aba financeira]
-
 ---
 
 ## Módulos e features principais
@@ -114,8 +109,6 @@ O backend está dividido em ~25 módulos de domínio. Os mais relevantes:
 - **Chat** — conversas cliente↔prestador, com anexos.
 - **Notificações multicanal** — in-app, push (Web Push/VAPID), e-mail.
 - **Admin + compliance** — RBAC com MFA, impersonation auditada, allowlist de IP, audit logs e fluxo de LGPD (consentimentos e data subject requests).
-
-[SCREENSHOT: fluxo de novo agendamento (wizard por etapas)]
 
 ---
 
@@ -147,7 +140,7 @@ Um bug de infraestrutura difícil: depois de recriar os containers `production`/
 
 ### 5. Ferramenta própria de deploy (VPSControlCenter)
 
-Como cuido sozinho da infraestrutura, fazer deploy por SSH manual era repetitivo e propenso a erro. Construí uma **ferramenta auxiliar própria** — o VPSControlCenter — um app local em **Python/FastAPI** com GUI web que administra o VPS por SSH: dashboard de saúde (CPU/RAM/disco), deploy de 1 clique (`git pull` + `docker compose up --build`), logs em tempo real e histórico de jobs com re-run. Chave SSH e secrets ficam criptografados localmente, com allowlist de comandos. Empacotei com PyInstaller num `.exe` para Windows.
+Como cuidava sozinho da infraestrutura, fazer deploy por SSH manual era repetitivo e propenso a erro. Construí uma **ferramenta auxiliar própria** — o VPSControlCenter — um app local em **Python/FastAPI** com GUI web que administra o VPS por SSH: dashboard de saúde (CPU/RAM/disco), deploy de 1 clique (`git pull` + `docker compose up --build`), logs em tempo real e histórico de jobs com re-run. Chave SSH e secrets ficam criptografados localmente, com allowlist de comandos. Empacotei com PyInstaller num `.exe` para Windows.
 
 > É um detalhe que gosto de destacar: **a dor de operar sozinho virou uma ferramenta de engenharia**, não um workaround manual.
 
@@ -155,11 +148,11 @@ Como cuido sozinho da infraestrutura, fazer deploy por SSH manual era repetitivo
 
 ## Como minha formação influenciou decisões
 
-Minha trajetória é incomum: técnico em Informática na base, depois **Arquitetura e Urbanismo** (CAU ativo) com pós em **Gestão de Projetos**, e agora **Engenharia de Software** (6º período). Isso aparece em decisões concretas do iSeek:
+Minha trajetória é incomum: técnico em Informática na base, depois **Arquitetura e Urbanismo** (CAU ativo) com **MBA em Gestão de Negócios e Projetos**, e agora **Engenharia de Software** (conclusão prevista para dezembro de 2027). Isso aparece em decisões concretas do iSeek:
 
 - **Pensar a estrutura antes de erguer.** Em arquitetura, você não levanta parede sem projeto. Apliquei o mesmo no iSeek: a modelagem de dados (entidades, enums, lifecycle de booking e quote) veio antes do código. O resultado é um schema que aguentou ~57 migrations sem precisar ser refeito do zero.
 - **Separação de responsabilidades como princípio de planta.** A divisão backend-fonte-de-verdade / frontends-descartáveis, e a segregação dos trilhos de billing, são decisões de "zoneamento" — cada coisa no seu lugar, com fronteiras explícitas.
-- **Gestão de projeto na prática.** A documentação canônica do projeto (regra de operação, estado consolidado, backlog) é fruto direto da pós em Gestão de Projetos — trato um projeto solo com o rigor de processo de um time.
+- **Gestão de projeto na prática.** A documentação canônica do projeto (regra de operação, estado consolidado, backlog) é fruto direto do MBA — trato um projeto solo com o rigor de processo de um time.
 - **Migrations manuais e auditáveis.** A recusa em automatizar migrations cegamente vem de uma mentalidade de obra: mudança estrutural é deliberada, versionada e reversível (toda migration tem `UP` e `DOWN`), nunca um "auto-sync" que você não controla.
 
 ---
